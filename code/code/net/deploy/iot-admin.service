@@ -1,0 +1,20 @@
+[Unit]
+Description=IoT Admin - Smart Delivery Box
+After=network.target
+
+[Service]
+Type=simple
+User=iotadmin
+Group=iotadmin
+WorkingDirectory=/opt/iot-admin/app
+EnvironmentFile=/etc/iot-admin.env
+ExecStart=/usr/bin/node server.js
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/opt/iot-admin/data
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

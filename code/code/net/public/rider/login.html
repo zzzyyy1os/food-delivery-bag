@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>骑手登录</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="login-wrap">
+    <div class="login-card">
+      <div class="logo">骑</div>
+      <h2>骑手入口</h2>
+      <p class="sub">输入管理员发给你的邀请码</p>
+      <form id="loginForm">
+        <div class="field">
+          <label for="inviteCode">邀请码</label>
+          <input id="inviteCode" type="text" inputmode="text" autocomplete="one-time-code"
+                 placeholder="例如 AB12CD34" style="text-transform:uppercase;letter-spacing:2px" required />
+        </div>
+        <div class="login-error" id="loginError"></div>
+        <button class="btn-primary" type="submit" id="loginBtn">进入</button>
+      </form>
+      <div class="login-links">管理员？<a href="/admin/">去后台</a></div>
+    </div>
+  </div>
+  <script type="module">
+    const form = document.getElementById('loginForm');
+    const errorEl = document.getElementById('loginError');
+    const btn = document.getElementById('loginBtn');
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      errorEl.textContent = '';
+      btn.disabled = true;
+      try {
+        const res = await fetch('/api/rider/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ inviteCode: document.getElementById('inviteCode').value.trim() }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.msg || `登录失败（${res.status}）`);
+        location.href = '/rider/';
+      } catch (err) {
+        errorEl.textContent = err.message;
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

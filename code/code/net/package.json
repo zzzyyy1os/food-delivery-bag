@@ -1,0 +1,14 @@
+{
+  "name": "iot-admin",
+  "version": "1.0.0",
+  "private": true,
+  "description": "智能外卖箱系统：设备接口 + 管理端 + 骑手端",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.5.0",
+    "express": "^4.19.2"
+  }
+}

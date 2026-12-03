@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>管理后台 · 智能外卖箱</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">云</div>
+      <div>
+        <h1>智能外卖箱 · 管理后台</h1>
+        <p id="whoami">加载中…</p>
+      </div>
+    </div>
+    <div class="conn">
+      <span class="dot" id="sseDot"></span>
+      <span id="sseText">连接中</span>
+      <button class="btn-ghost" id="passwordBtn">修改密码</button>
+      <button class="btn-ghost" id="logoutBtn">退出</button>
+    </div>
+  </header>
+
+  <nav class="tabs" id="tabs">
+    <button class="tab active" data-view="overview">概览</button>
+    <button class="tab" data-view="devices">设备</button>
+    <button class="tab" data-view="riders">骑手</button>
+    <button class="tab" data-view="orders">订单</button>
+    <button class="tab" data-view="events">告警<span class="badge-count" id="eventBadge" hidden>0</span></button>
+  </nav>
+
+  <main>
+    <section class="view active" id="view-overview">
+      <div class="stat-grid">
+        <div class="stat"><span>在线设备</span><strong id="statDevicesOnline">--</strong></div>
+        <div class="stat"><span>设备总数</span><strong id="statDevicesTotal">--</strong></div>
+        <div class="stat"><span>配送中订单</span><strong id="statActiveOrders">--</strong></div>
+        <div class="stat"><span>今日送达</span><strong id="statDeliveredToday">--</strong></div>
+        <div class="stat"><span>累计送达</span><strong id="statDeliveredTotal">--</strong></div>
+        <div class="stat warn"><span>未处理告警</span><strong id="statUnacked">--</strong></div>
+      </div>
+      <div class="card" style="margin-top:14px">
+        <div class="card-head"><h2>最近的告警</h2><button class="btn-ghost btn-sm" data-goto="events">查看全部</button></div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>时间</th><th>设备</th><th>类型</th><th>详情</th><th>状态</th></tr></thead>
+          <tbody id="overviewEvents"><tr><td colspan="5" class="empty">暂无告警</td></tr></tbody>
+        </table></div>
+      </div>
+    </section>
+
+    <section class="view" id="view-devices">
+      <div class="card">
+        <div class="card-head">
+          <h2>设备</h2>
+          <button class="btn-primary btn-sm" id="newDeviceBtn">新建设备</button>
+        </div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>名称</th><th>状态</th><th>绑定骑手</th><th>最近上报</th><th>Key 前缀</th><th>操作</th></tr></thead>
+          <tbody id="deviceRows"><tr><td colspan="6" class="empty">暂无设备</td></tr></tbody>
+        </table></div>
+      </div>
+
+      <div class="card" id="deviceDetail" hidden>
+        <div class="card-head">
+          <h2 id="detailTitle">设备详情</h2>
+        </div>
+        <div class="detail-grid">
+          <div class="map-wrap" style="height:340px">
+            <div id="map"></div>
+            <div class="map-fallback" id="mapFallback" hidden>
+              <strong>地图不可用</strong>
+              <p id="mapFallbackText">未配置高德 Key 或加载失败，经纬度仍可正常查看。</p>
+            </div>
+          </div>
+          <div>
+            <div class="kv" id="detailKv"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="view-riders">
+      <div class="card">
+        <div class="card-head">
+          <h2>骑手</h2>
+          <button class="btn-primary btn-sm" id="newRiderBtn">新建骑手</button>
+        </div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>姓名</th><th>手机号</th><th>绑定设备</th><th>订单上限</th><th>邀请码</th><th>最近登录</th><th>操作</th></tr></thead>
+          <tbody id="riderRows"><tr><td colspan="7" class="empty">暂无骑手</td></tr></tbody>
+        </table></div>
+      </div>
+    </section>
+
+    <section class="view" id="view-orders">
+      <div class="card">
+        <div class="card-head">
+          <h2>订单</h2>
+          <div style="display:flex;gap:8px;align-items:center">
+            <select id="orderFilter" style="width:auto">
+              <option value="">全部状态</option>
+              <option value="assigned">已分配</option>
+              <option value="arriving">即将送达</option>
+              <option value="delivered">已送达</option>
+              <option value="cancelled">已取消</option>
+            </select>
+            <button class="btn-danger btn-sm" id="deleteOrdersBtn">删除选中</button>
+          </div>
+        </div>
+        <div class="table-wrap"><table>
+          <thead><tr><th style="width:34px"><input type="checkbox" id="orderSelectAll" /></th><th>订单号</th><th>骑手</th><th>设备</th><th>卡号</th><th>目的地</th><th>状态</th><th>创建时间</th><th>送达时间</th><th>操作</th></tr></thead>
+          <tbody id="orderRows"><tr><td colspan="10" class="empty">暂无订单</td></tr></tbody>
+        </table></div>
+      </div>
+    </section>
+
+    <section class="view" id="view-events">
+      <div class="card">
+        <div class="card-head"><h2>告警事件</h2><button class="btn-danger btn-sm" id="deleteEventsBtn">删除选中</button></div>
+        <div class="table-wrap"><table>
+          <thead><tr><th style="width:34px"><input type="checkbox" id="eventSelectAll" /></th><th>时间</th><th>设备</th><th>类型</th><th>详情</th><th>确认</th><th>操作</th></tr></thead>
+          <tbody id="eventRows"><tr><td colspan="7" class="empty">暂无告警</td></tr></tbody>
+        </table></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-mask" id="modalMask" hidden>
+    <div class="modal plain" id="modalBox">
+      <div class="modal-icon" id="modalIcon">✓</div>
+      <h3 id="modalTitle"></h3>
+      <div id="modalBody"></div>
+      <div class="btn-row" id="modalButtons"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script type="module" src="/admin/app.js"></script>
+</body>
+</html>

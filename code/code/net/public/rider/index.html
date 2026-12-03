@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a67d3" />
+  <title>骑手端 · 智能外卖箱</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body class="rider-body">
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">骑</div>
+      <div>
+        <h1 id="riderName">骑手端</h1>
+        <p id="deviceName">加载中…</p>
+      </div>
+    </div>
+    <div class="conn">
+      <span class="dot" id="sseDot"></span>
+      <button class="btn-ghost btn-sm" id="logoutBtn">退出</button>
+    </div>
+  </header>
+
+  <main class="rider-main">
+    <div class="rider-card">
+      <div class="rider-head">
+        <h3>外卖箱状态</h3>
+        <small id="lastSeen">--</small>
+      </div>
+      <div class="rider-status" style="margin-top:8px">
+        <span class="dot" id="statusDot"></span>
+        <span id="statusText">等待数据</span>
+        <span id="safeText" class="badge" hidden>安全</span>
+      </div>
+    </div>
+
+    <div class="rider-map">
+      <div id="map"></div>
+      <div class="map-fallback" id="mapFallback" hidden>
+        <strong>地图不可用</strong>
+        <p id="mapFallbackText">未配置高德 Key 或加载失败。</p>
+      </div>
+    </div>
+
+    <div class="rider-card">
+      <div class="rider-head">
+        <h3>当前配送</h3>
+        <small id="activeStatus"></small>
+      </div>
+      <div id="activeOrder" class="meta" style="margin-top:8px;color:var(--muted);font-size:13px">暂无进行中的订单</div>
+    </div>
+
+    <div class="rider-card">
+      <div class="rider-head">
+        <h3>我的订单</h3>
+        <small id="orderCount"></small>
+      </div>
+      <div class="order-list" id="orderList" style="margin-top:10px">
+        <div class="empty">暂无订单</div>
+      </div>
+    </div>
+  </main>
+
+  <button class="fab" id="newOrderBtn">＋ 提交外卖单</button>
+
+  <div class="sheet-mask" id="sheetMask" hidden>
+    <div class="sheet">
+      <h3>提交外卖单</h3>
+      <div class="field">
+        <label>订单号（留空自动生成）</label>
+        <input id="orderNo" type="text" placeholder="例如 A1024" maxlength="64" />
+      </div>
+      <div class="field">
+        <label>目的地</label>
+        <input id="destAddress" type="text" placeholder="地址说明（可选）" maxlength="200" />
+        <p class="pick-hint" id="pickHint">在地图上点击选择目的地</p>
+      </div>
+      <div class="pick-map"><div id="pickMap"></div></div>
+      <div class="field">
+        <label>备注（可选）</label>
+        <input id="note" type="text" maxlength="200" />
+      </div>
+      <div class="form-actions">
+        <button class="btn-ghost" id="cancelOrderBtn" type="button">取消</button>
+        <button class="btn-primary" id="submitOrderBtn" type="button">提交</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-mask" id="alertMask" hidden>
+    <div class="modal">
+      <div class="modal-icon">!</div>
+      <h3 id="alertTitle">外卖箱存在安全风险</h3>
+      <p id="alertText">设备上报不安全状态，请立即查看。</p>
+      <p class="modal-meta" id="alertMeta"></p>
+      <div class="btn-row">
+        <button class="btn-ghost" id="alertClose">我知道了</button>
+        <button class="btn-danger" id="alertAck" style="width:auto;margin:0">确认告警</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script type="module" src="/rider/app.js"></script>
+</body>
+</html>
